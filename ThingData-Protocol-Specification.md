@@ -170,7 +170,7 @@ Guides can include external resources, in which case the following elements can 
   "created_at": "datetime",
   "updated_at": "datetime",
   "data": {
-    "type": ["repair"|"maintenance"|"modification"|"diagnosis"],
+    "type": "enum(repair|maintenance|modification|diagnosis)",
     "version": {
       "number": "string",
       "parent_uri": "URI?",
@@ -290,15 +290,15 @@ Guides can include external resources, in which case the following elements can 
   "updated_at": "datetime",
   "data": {
     "type": {
-      "primary": ["manual"|"tutorial"|"specification"|"documentation"],
-      "secondary": ["repair"|"maintenance"|"transformation"|"safety"]
+      "primary": "enum(manual|tutorial|specification|documentation|external)",
+      "secondary": "enum(repair|maintenance|transformation|safety)"
     },
     "title": {
       "default": "string",
       "translations": {"lang_code": "string"}
     },
     "source": {
-      "type": ["manufacturer"|"community"|"professional"|"regulatory"],
+      "type": "enum(manufacturer|community|professional|regulatory)",
       "url": {
         "primary": "string",
         "archive": {
@@ -488,7 +488,7 @@ Guides can include external resources, in which case the following elements can 
   "instance": {
     "id": "URI",
     "name": "string",
-    "type": ["repair_cafe"|"manufacturer"|"community"|"research"|"regulatory"],
+    "type": "enum(repair_cafe|manufacturer|community|research|regulatory)",
     "profile": {
       "description": "string",
       "location": {
@@ -522,7 +522,7 @@ Guides can include external resources, in which case the following elements can 
       "lookup": "/.well-known/webfinger"
     },
     "sync": {
-      "protocol": "activitypub",
+      "protocol": "custom_jwt_http", // or "activitypub"
       "activities": [
         "Create",
         "Update",
@@ -565,7 +565,7 @@ Guides can include external resources, in which case the following elements can 
     "id": "UUID",
     "source_instance": "URI",
     "target_instance": "URI",
-    "content_type": ["thing"|"story"|"guide"],
+    "content_type": "enum(thing|story|guide)",
     "content_id": "UUID",
     "include_external": true,
     "external_content_policy": {
@@ -665,8 +665,10 @@ Query Parameters for Guides:
 #### Federation Endpoints
 ```text
 GET    /.well-known/webfinger
-GET    /api/v1/federation/discover
+POST   /api/v1/federation/connect
+POST   /api/v1/federation/announce
 POST   /api/v1/federation/sync
+GET    /api/v1/federation/discover
 GET    /api/v1/federation/status
 ```
 
@@ -879,7 +881,7 @@ GET    /api/v1/federation/status
   "versioning": {
     "protocol": {
       "version": "1.0.0",
-      "reference_implementation": "0.1.3",
+      "reference_implementation": "0.1.5",
       "features": {
         "required": [
           "Thing management",
@@ -931,7 +933,7 @@ The reference implementation (ThingData Server) demonstrates:
 - Category-based documentation
 - Multi-language support
 
-Current features in reference implementation v0.1.3:
+Current features in reference implementation v0.1.5:
 - Complete Thing, Story, and Guide CRUD operations
 - Flexible relationship system between all entities
 - Category-based documentation support
