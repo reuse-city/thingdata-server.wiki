@@ -1,5 +1,5 @@
 # ThingData Protocol Specification
-Version 1.0.0 - December 2024
+Version 0.1.15 - June 2026
 
 ## 1. Introduction
 
